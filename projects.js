@@ -299,6 +299,47 @@ const PROJECTS = [
     ]
   },
   {
+    "id": "hierarchical-customs-code-classification",
+    "title": "Hierarchical customs code classification",
+    "customer": "ViaEurope",
+    "start": "2024-01",
+    "end": "2024-06",
+    "domain": [
+      "Logistics"
+    ],
+    "type": [
+      "Classification",
+      "NLP"
+    ],
+    "role": "Senior ML/AI Engineer",
+    "tools": [
+      "PyTorch",
+      "Hugging Face",
+      "GCP"
+    ],
+    "methods": [
+      "Transfer Learning",
+      "Hierarchical Classification",
+      "Synthetic Data"
+    ],
+    "client": "ViaEurope",
+    "impact": [],
+    "links": [],
+    "status": "production",
+    "summary": "Hierarchical customs code (HS) classifier built on a frozen BERT transformer with a custom multi-level loss and Amazon product data enrichment.",
+    "html": "<h2>Problem</h2>\n<p>Assigning multi-level customs codes from short product descriptions and customer shipment data is noisy and ambiguous, especially when product titles lack detail or belong to rare leaf categories.</p>\n<h2>What I did</h2>\n<ul>\n<li>Built a data enrichment pipeline fetching product context from Amazon for shipments before classification</li>\n<li>Kept a pre-trained BERT-family transformer frozen and trained a custom classification head in PyTorch on GCP</li>\n<li>Designed a hierarchical loss function across the customs code levels so errors at coarser levels are penalized more than fine-grained sibling confusions</li>\n<li>Augmented sparse categories with synthetic training data</li>\n</ul>",
+    "drawings": [
+      "drawings/customs_classification.svg"
+    ],
+    "tools:ML": [
+      "PyTorch",
+      "Hugging Face"
+    ],
+    "tools:Deployment": [
+      "GCP"
+    ]
+  },
+  {
     "id": "invoice-vendor-document-extraction",
     "title": "Invoice & vendor document extraction",
     "customer": "ViaEurope",
