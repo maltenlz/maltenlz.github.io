@@ -2,6 +2,55 @@
 const TOOL_GROUPS = ["LLM", "ML", "Optimization", "Data", "Deployment", "Apps", "Other"];
 const PROJECTS = [
   {
+    "id": "data-platform-from-site-measurement-to-invoice-for-a-fibre-roll-out",
+    "title": "Data platform from site measurement to invoice for a fibre roll-out",
+    "customer": "Telecommunications company (via AlixPartners)",
+    "start": "2024-07",
+    "end": "2025-08",
+    "domain": [
+      "Telecommunications"
+    ],
+    "type": [
+      "Data Platform",
+      "Information Extraction"
+    ],
+    "role": "Senior AI Engineer / Data Engineer",
+    "tools": [
+      "Palantir Foundry",
+      "Foundry Workshop",
+      "PySpark",
+      "OpenAI"
+    ],
+    "methods": [
+      "Ontology",
+      "Data Modeling",
+      "Data Quality",
+      "Fuzzy Matching"
+    ],
+    "client": "AlixPartners",
+    "impact": [
+      "Instead of hundreds of Excel files: single source of truth",
+      "Supported invoicing of ~100 M€"
+    ],
+    "links": [],
+    "status": "",
+    "summary": "Data platform in Palantir Foundry for a telecommunications company's fibre roll-out: one ontology from the as-built measurements on site to the invoice, and a single source of truth that replaced hundreds of Excel files.",
+    "html": "<h2>Problem</h2>\n<p>The fibre construction process, from what was measured on site to what gets invoiced, lived in hundreds of Excel files, without one consistent data model behind it.</p>\n<h2>What I did</h2>\n<ul>\n<li>End-to-end ontology from as-built measurement (Aufmaß) via projects and municipalities to invoice, with every layer in between</li>\n<li>Heterogeneous data attached to each object: geo data and photos to the measurements, time series to the projects, contact details and statistics aggregated from the levels below to the municipalities</li>\n<li>Single source of truth replacing hundreds of Excel files: input forms for manual data, automated ingestion jobs for everything else</li>\n<li>Python pipelines in Foundry with a strong focus on data quality: checks at each layer, so problems surface where they arise</li>\n<li>Workshop modules (Foundry's app builder) for users to enter, review and correct data, plus an invoice control view with time series of invoiced vs. open amounts and an actionable list of open invoices</li>\n<li>LLMs (OpenAI GPT models) for the messy parts: fuzzy matching of names (e.g. municipalities) and extraction of data from unstructured documents</li>\n</ul>",
+    "drawings": [
+      "drawings/fibre_platform.svg"
+    ],
+    "tools:Data": [
+      "Palantir Foundry",
+      "PySpark"
+    ],
+    "tools:Apps": [
+      "Foundry Workshop"
+    ],
+    "tools:LLM": [
+      "OpenAI"
+    ]
+  },
+  {
     "id": "multi-agent-advisor-for-products-and-municipal-funding",
     "title": "Multi-agent advisor for products and municipal funding",
     "customer": "Energy provider (via appliedAI)",
@@ -111,7 +160,8 @@ const PROJECTS = [
       "SQL",
       "PySpark",
       "LightGBM",
-      "MLflow"
+      "MLflow",
+      "Databricks Workflows"
     ],
     "methods": [
       "ETL",
@@ -119,7 +169,10 @@ const PROJECTS = [
       "Outlier Detection",
       "Hierarchical Reconciliation",
       "State-Space Smoothing",
-      "Feature Engineering"
+      "Feature Engineering",
+      "CI/CD",
+      "Automated Testing",
+      "Code Reviews"
     ],
     "client": "CTCon",
     "impact": [
@@ -129,14 +182,15 @@ const PROJECTS = [
     "links": [],
     "status": "production",
     "summary": "Automated demand forecasts for 10,000+ medical supply products, consistent across three planning levels.",
-    "html": "<h2>Problem</h2>\n<p>10,000+ medical supply products need demand forecasts on three planning levels: top-line, product group and product. Many products sell only sporadically and are hard to forecast on their own, and forecasts made separately per level do not add up, while consistency across levels is crucial for controlling.</p>\n<h2>What I did</h2>\n<ul>\n<li>Sales and demand forecasting for 10000+ medical supply products</li>\n<li>Set up the SQL- and PySpark-based ETL pipelines feeding model training and evaluation</li>\n<li>LightGBM based global model to learn patterns across time series</li>\n<li>Local trend smoothing models (ETS) to adjust the global forecast</li>\n<li>Feature engineering to capture auto-regression and trends</li>\n<li>Outlier detection using statistical methods based on rolling averages and variance</li>\n</ul>\n<h2>Hierarchical Reconciliation</h2>\n<ul>\n<li>Some products have very sporadic sales and can be better forecasted on higher levels</li>\n<li>Forecasting on 3 different levels (top-line, product group, product) and reconciliation to improve accuracy and ensure consistency</li>\n<li>Reconciliation parameters learned from historical data</li>\n</ul>\n<h2>MLOps</h2>\n<ul>\n<li>Rolling cross-validation</li>\n<li>Monthly refit, using last 12 months for evaluation and then refit using all data points</li>\n<li>End-to-end pipeline in Databricks using MLflow artefacts and experiments to track performance</li>\n</ul>",
+    "html": "<h2>Problem</h2>\n<p>10,000+ medical supply products need demand forecasts on three planning levels: top-line, product group and product. Many products sell only sporadically and are hard to forecast on their own, and forecasts made separately per level do not add up, while consistency across levels is crucial for controlling.</p>\n<h2>What I did</h2>\n<ul>\n<li>Sales and demand forecasting for 10000+ medical supply products</li>\n<li>Set up the SQL- and PySpark-based ETL pipelines feeding model training and evaluation</li>\n<li>LightGBM based global model to learn patterns across time series</li>\n<li>Local trend smoothing models (ETS) to adjust the global forecast</li>\n<li>Feature engineering to capture auto-regression and trends</li>\n<li>Outlier detection using statistical methods based on rolling averages and variance</li>\n</ul>\n<h2>Hierarchical Reconciliation</h2>\n<ul>\n<li>Some products have very sporadic sales and can be better forecasted on higher levels</li>\n<li>Forecasting on 3 different levels (top-line, product group, product) and reconciliation to improve accuracy and ensure consistency</li>\n<li>Reconciliation parameters learned from historical data</li>\n</ul>\n<h2>MLOps</h2>\n<ul>\n<li>Rolling cross-validation</li>\n<li>Monthly refit, using last 12 months for evaluation and then refit using all data points</li>\n<li>End-to-end pipeline in Databricks, scheduled with Databricks Workflows; MLflow experiments to track performance and the MLflow model registry to version and promote models</li>\n<li>Monitoring of forecast accuracy in production</li>\n</ul>\n<h2>Engineering</h2>\n<ul>\n<li>Led the data scientists on the project</li>\n<li>Git with code reviews on every change, CI/CD pipeline, automated unit and data tests</li>\n</ul>",
     "drawings": [
       "drawings/hierarchical_forecast.svg"
     ],
     "tools:Data": [
       "Databricks",
       "SQL",
-      "PySpark"
+      "PySpark",
+      "Databricks Workflows"
     ],
     "tools:ML": [
       "LightGBM"
@@ -174,7 +228,11 @@ const PROJECTS = [
       "Rolling CV",
       "State-Space Smoothing",
       "ARIMA",
-      "Calendar Adjustment"
+      "Calendar Adjustment",
+      "Hyperparameter Optimization",
+      "CI/CD",
+      "Automated Testing",
+      "Code Reviews"
     ],
     "client": "CTCon",
     "impact": [
@@ -183,7 +241,7 @@ const PROJECTS = [
     "links": [],
     "status": "production",
     "summary": "Ensemble of ML and statistical models forecasting thousands of series automatically, with uncertainty estimates.",
-    "html": "<h2>Problem</h2>\n<p>Each client had thousands of time series and a previous forecasting approach that was either manual or a simple model. No single model is best for every series and horizon, and planners need to know how uncertain a forecast is, not only its value.</p>\n<h2>What I did</h2>\n<ul>\n<li>Implemented a variety of ML-based forecasting models in Python and R: random forests, boosting, Lazy Learning, Bayesian Regularized Regression, SVM, feed-forward neural networks. </li>\n<li>Implemented classical statistical models: smoothing (Holt-Winters, ETS), AR, ARIMA, GARCH</li>\n<li>Pre-processing pipeline optimized for monthly forecasts</li>\n<li>For the rail freight operator: workday adjustments to account for monthly effects caused by holidays and weekdays</li>\n<li>Rigorous evaluation approach for individual forecasts as well as the resulting ensemble, against the previous forecasts (manual or simple models, depending on the customer)</li>\n<li>Deployed on-premise or in Databricks, depending on the customer</li>\n<li>Used and refined across 5-6 engagements, among others a rail freight operator, the federal employment agency ((un)employment forecasts for a large number of cost centres) and a large bank</li>\n</ul>\n<h2>Ensemble approach</h2>\n<ul>\n<li>Rolling cross-validation to estimate each model's error, measured as root mean squared error (RMSE)</li>\n<li>Ensemble members receive their weight proportional to their performance on each time-series</li>\n<li>Additionally, weights calculated for different horizons to account for better short-term or long-term performance</li>\n<li>Variation in the weighted ensemble used to estimate the model uncertainty</li>\n</ul>",
+    "html": "<h2>Problem</h2>\n<p>Each client had thousands of time series and a previous forecasting approach that was either manual or a simple model. No single model is best for every series and horizon, and planners need to know how uncertain a forecast is, not only its value.</p>\n<h2>What I did</h2>\n<ul>\n<li>Implemented a variety of ML-based forecasting models in Python and R: random forests, boosting, Lazy Learning, Bayesian Regularized Regression, SVM, feed-forward neural networks. </li>\n<li>Implemented classical statistical models: smoothing (Holt-Winters, ETS), AR, ARIMA, GARCH</li>\n<li>Pre-processing pipeline optimized for monthly forecasts</li>\n<li>For the rail freight operator: workday adjustments to account for monthly effects caused by holidays and weekdays</li>\n<li>Rigorous evaluation approach for individual forecasts as well as the resulting ensemble, against the previous forecasts (manual or simple models, depending on the customer)</li>\n<li>Built as a reusable package used across customers, with Git, code reviews, a CI/CD pipeline and automated tests</li>\n<li>Hyperparameter optimization for the ML models</li>\n<li>Deployed on-premise or in Databricks as scheduled jobs, depending on the customer</li>\n<li>Used and refined across 5-6 engagements, among others a rail freight operator, the federal employment agency ((un)employment forecasts for a large number of cost centres) and a large bank</li>\n</ul>\n<h2>Ensemble approach</h2>\n<ul>\n<li>Rolling cross-validation to estimate each model's error, measured as root mean squared error (RMSE)</li>\n<li>Ensemble members receive their weight proportional to their performance on each time-series</li>\n<li>Additionally, weights calculated for different horizons to account for better short-term or long-term performance</li>\n<li>Variation in the weighted ensemble used to estimate the model uncertainty</li>\n</ul>",
     "drawings": [
       "drawings/ensemble_engine.svg"
     ],
@@ -225,7 +283,9 @@ const PROJECTS = [
       "ARIMA",
       "State-Space Smoothing",
       "Rolling CV",
-      "ETL"
+      "ETL",
+      "Bias Analysis",
+      "Code Reviews"
     ],
     "client": "CTCon",
     "impact": [
@@ -235,7 +295,7 @@ const PROJECTS = [
     "links": [],
     "status": "production",
     "summary": "Automated forecasts of financial KPIs for a large number of profit centers, robust to structural breaks and outliers, replacing a manual planning process.",
-    "html": "<h2>Problem</h2>\n<p>Financial KPIs for a large number of profit centers were planned by hand. Recent restructuring after acquisitions left structural breaks and outliers in the series, so a model fitted to the whole history learns patterns that no longer hold.</p>\n<h2>What I did</h2>\n<ul>\n<li>Developed a recursive partitioning algorithm to detect structural breaks, based on trend and variance</li>\n<li>ETL pipeline to clean and adjust the time series</li>\n<li>Probabilistic forecasting using ensemble of different univariate methods (Prophet, XGBoost, AutoARIMA, ETS, …)</li>\n<li>Rolling cross-validation to evaluate different ensemble compositions and pre-processing methods</li>\n<li>Linear optimization of ensemble weights based on calibration data</li>\n<li>Ran in Python on the client's own infrastructure (on-premise)</li>\n</ul>",
+    "html": "<h2>Problem</h2>\n<p>Financial KPIs for a large number of profit centers were planned by hand. Recent restructuring after acquisitions left structural breaks and outliers in the series, so a model fitted to the whole history learns patterns that no longer hold.</p>\n<h2>What I did</h2>\n<ul>\n<li>Developed a recursive partitioning algorithm to detect structural breaks, based on trend and variance</li>\n<li>ETL pipeline to clean and adjust the time series</li>\n<li>Probabilistic forecasting using ensemble of different univariate methods (Prophet, XGBoost, AutoARIMA, ETS, …)</li>\n<li>Rolling cross-validation to evaluate different ensemble compositions and pre-processing methods</li>\n<li>Linear optimization of ensemble weights based on calibration data</li>\n<li>Analysed forecast bias (systematic over- or under-forecasting) per KPI and profit center</li>\n<li>Automated monthly runs in Python on the client's own infrastructure (on-premise), developed with Git and code reviews</li>\n</ul>",
     "drawings": [
       "drawings/structural_breaks.svg"
     ],
@@ -244,6 +304,293 @@ const PROJECTS = [
       "XGBoost",
       "sktime",
       "statsmodels"
+    ]
+  },
+  {
+    "id": "agent-that-writes-business-rules-from-plain-language",
+    "title": "Agent that writes business rules from plain language",
+    "customer": "Insurance company (via SQUER)",
+    "start": "2026-05",
+    "end": "2026-12",
+    "domain": [
+      "Insurance"
+    ],
+    "type": [
+      "Agentic AI",
+      "LLM"
+    ],
+    "role": "Lead Data Scientist",
+    "tools": [
+      "Amazon Bedrock AgentCore",
+      "Camunda",
+      "Docker",
+      "GitHub Actions"
+    ],
+    "methods": [
+      "Agentic AI",
+      "Code Generation",
+      "Integration Testing"
+    ],
+    "client": "SQUER",
+    "impact": [],
+    "links": [],
+    "status": "",
+    "summary": "Agent that turns a business user's plain-language request into a Camunda business rule, working inside a clone of the client's code base and checking the rule against the repository's own tests before a person reviews it and opens a pull request.",
+    "html": "<h2>Problem</h2>\n<p>Business rules live in Camunda and have to fit the fields, data types and logic of the surrounding application. Writing them needs both domain knowledge and knowledge of the code base, so every change went through developers.</p>\n<h2>What I did</h2>\n<ul>\n<li>Agent runs in isolated Amazon Bedrock AgentCore containers, each with a fresh clone of the main repository</li>\n<li>Infers the available fields and existing logic from the repository and generates the business rule from the request</li>\n<li>Skills that guide the agent through the very large repository: where to find things, which functions to use, how to construct tests; subagents for focused sub-tasks, and the agent iterates until the rule is done</li>\n<li>Runs the repository's real test suite against the new rule, so a rule is only proposed if it integrates</li>\n<li>Human in the loop: the agent writes a report on the rule and the test results; a person reviews it and, if it looks right, opens a pull request</li>\n<li>Container runtime management (start, reuse, clean-up) and Docker images</li>\n<li>CI/CD in GitHub Actions, among others keeping the container image up to date with the latest version of the repository</li>\n</ul>",
+    "drawings": [
+      "drawings/rules_agent.svg"
+    ],
+    "tools:LLM": [
+      "Amazon Bedrock AgentCore"
+    ],
+    "tools:Apps": [
+      "Camunda"
+    ],
+    "tools:Deployment": [
+      "Docker",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "id": "zero-shot-forecasting-with-a-time-series-foundation-model-on-databricks",
+    "title": "Zero-shot forecasting with a time series foundation model on Databricks",
+    "customer": "Insurance company (via SQUER)",
+    "start": "2026-10",
+    "end": "2026-11",
+    "domain": [
+      "Insurance",
+      "Retail"
+    ],
+    "type": [
+      "Forecasting",
+      "LLM"
+    ],
+    "role": "Lead Data Scientist",
+    "tools": [
+      "Databricks",
+      "Genie",
+      "Timestral",
+      "Chronos",
+      "Hugging Face",
+      "statsforecast",
+      "Anthropic",
+      "FastAPI",
+      "SQL"
+    ],
+    "methods": [
+      "Foundation Models",
+      "Zero-Shot Forecasting",
+      "Backtesting",
+      "Text-to-SQL",
+      "LLM Agents"
+    ],
+    "client": "SQUER",
+    "impact": [
+      "WAPE vs. AutoARIMAX (grocery demand): 22.9 -> 17.8 %",
+      "Time per forecast: 2.3 s -> 0.1 s"
+    ],
+    "links": [],
+    "status": "",
+    "summary": "Pitched with a live demo, then built as a proof of concept on Databricks: Genie turns business questions into SQL, and pre-trained time series foundation models (Timestral, Chronos-3) forecast every resulting series without training.",
+    "html": "<h2>Problem</h2>\n<p>Classic forecasting fits one model per series, which is slow and needs history for every new product. Foundation models promise forecasts \"zero-shot\", without training. The question: do they hold up on real business series, and how much do external inputs such as discounts, holidays and weather add?</p>\n<h2>What I did</h2>\n<ul>\n<li>Proof of concept on Databricks: business users ask in plain language, Genie writes the SQL against the warehouse tables, and the result (e.g. weekly claims per region) is forecast series by series with the foundation models Timestral and Chronos-3, zero-shot</li>\n<li>Pitch beforehand with slides and a live demo comparing the foundation model with AutoARIMA:</li>\n<li>Web app (FastAPI, ECharts): pick or upload a series, forecast it with the foundation model (Timestral, Mistral) and AutoARIMA(X), with or without external inputs</li>\n<li>Backtest mode that hides the test window from every model and scores it (WAPE, MAE, runtime); future mode with a what-if panel to edit planned discounts</li>\n<li>Benchmark script over several public datasets (grocery, drugstore and fresh-retail sales, unemployment claims) on fixed test windows</li>\n<li>Chat page where an LLM agent (Claude) turns a business question into SQL against a synthetic insurance warehouse, loads the series and forecasts it</li>\n<li>Synthetic data generator for that warehouse (19 tables, ~230k policies) with realistic effects such as switching deadlines and storm-driven claims</li>\n</ul>\n<h2>Evaluation</h2>\n<ul>\n<li>Grocery demand (24 backtests, 28-day horizon): WAPE 17.8 % for the foundation model with inputs vs 22.9 % for AutoARIMAX with the same inputs; best in 15 of 24 cases</li>\n<li>Fresh-retail demand (24 backtests, 14-day horizon): 32.9 % vs 35.8 %</li>\n</ul>",
+    "drawings": [
+      "drawings/foundation_model.svg"
+    ],
+    "tools:Data": [
+      "Databricks",
+      "SQL"
+    ],
+    "tools:LLM": [
+      "Genie",
+      "Anthropic"
+    ],
+    "tools:ML": [
+      "Timestral",
+      "Chronos",
+      "Hugging Face",
+      "statsforecast"
+    ],
+    "tools:Apps": [
+      "FastAPI"
+    ]
+  },
+  {
+    "id": "multi-tenant-agent-for-policy-questions-on-databricks",
+    "title": "Multi-tenant agent for policy questions on Databricks",
+    "customer": "Insurance company (via SQUER)",
+    "start": "2026-05",
+    "end": "2026-12",
+    "domain": [
+      "Insurance"
+    ],
+    "type": [
+      "Agentic AI",
+      "LLM"
+    ],
+    "role": "Lead Data Scientist",
+    "tools": [
+      "LangGraph",
+      "Pydantic",
+      "Amazon Bedrock AgentCore",
+      "Databricks",
+      "Unity Catalog",
+      "CloudWatch",
+      "GitHub Actions"
+    ],
+    "methods": [
+      "Agentic AI",
+      "Tool Calling",
+      "Structured Output",
+      "Multi-Tenancy",
+      "Persona Testing",
+      "LLM-as-a-Judge",
+      "Evals"
+    ],
+    "client": "SQUER",
+    "impact": [
+      "Hallucination rate: 7 -> 0.5 %"
+    ],
+    "links": [],
+    "status": "",
+    "summary": "Agent that answers questions about insurance policies from Databricks data through tightly bounded tools and collects missing information from users against required schemas, configurable per tenant.",
+    "html": "<h2>Problem</h2>\n<p>Users ask about their policies in plain language, but the answers sit in governed Databricks tables, and the agent must never step outside what it is allowed to read or do. Several tenants share the product but need their own settings and, in places, their own implementations.</p>\n<h2>What I did</h2>\n<ul>\n<li>LangGraph agent with a small set of highly controlled tools with clear boundaries, querying policy data in Databricks via Unity Catalog</li>\n<li>Boundaries enforced by the data platform too: the agent's service principal only has Unity Catalog grants on the tables it needs</li>\n<li>Hallucination judge: before an answer goes out, a second LLM checks every statement against the data the tools actually retrieved and flags anything ungrounded; in CloudWatch evaluations it cut the hallucination rate from 7 % to 0.5 %, at the cost of about 3 % false alarms</li>\n<li>Structured collection of missing information from the user against required Pydantic schemas</li>\n<li>Global/tenant specification: tenants override settings and swap in their own implementations through an adapter framework, without forking the core</li>\n<li>Deployed on Amazon Bedrock AgentCore with CI/CD in GitHub Actions; monitoring and logs in CloudWatch</li>\n<li>Two layers of tests: deterministic tests for tools and flows, and persona tests where an LLM simulates different users to exercise dynamic conversations</li>\n</ul>",
+    "drawings": [
+      "drawings/policy_agent.svg"
+    ],
+    "tools:LLM": [
+      "LangGraph",
+      "Pydantic",
+      "Amazon Bedrock AgentCore"
+    ],
+    "tools:Data": [
+      "Databricks",
+      "Unity Catalog"
+    ],
+    "tools:Deployment": [
+      "CloudWatch",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "id": "llm-forecasting-bot-for-metaculus-tournaments",
+    "title": "LLM forecasting bot for Metaculus tournaments",
+    "customer": "Side project",
+    "start": "2026-09",
+    "end": "2026-12",
+    "domain": [
+      "Forecasting Research"
+    ],
+    "type": [
+      "Agentic AI",
+      "LLM",
+      "Forecasting"
+    ],
+    "role": "Sole developer",
+    "tools": [
+      "Anthropic",
+      "OpenAI",
+      "PydanticAI",
+      "Playwright",
+      "SQLite",
+      "MLflow",
+      "Optuna",
+      "FastAPI"
+    ],
+    "methods": [
+      "LLM Agents",
+      "Ensemble Forecasting",
+      "Probabilistic Forecasting",
+      "Calibration",
+      "Evals"
+    ],
+    "client": "Side project",
+    "impact": [
+      "Rank 41 of 1,533 contestants (Dec 2026): top 3 %",
+      "Peer score: +2,407 over 310 resolved questions"
+    ],
+    "links": [],
+    "status": "",
+    "summary": "Autonomous LLM bot that researches and forecasts real-world questions in Metaculus' AI bot tournaments, combining agentic web research with a calibrated ensemble of 16 forecasters.",
+    "html": "<h2>Problem</h2>\n<p>Metaculus runs forecasting tournaments for bots only: binary, multiple-choice and numeric questions open for about 1.5 hours at random times, and scoring is a log score relative to the other bots. A good bot needs calibrated probabilities and full distributions, not just the right answer.</p>\n<h2>What I did</h2>\n<ul>\n<li>Pipeline question → research → ensemble → aggregation → submit with typed stages (Pydantic); every intermediate result stored in SQLite, so any stage can be replayed as of the original forecast date without hindsight</li>\n<li>Research agent (Claude, web search, page fetching, Playwright browser) with turn and token budgets, producing a pool of dated, sourced findings</li>\n<li>\"Fact-bagging\" ensemble, inspired by random forests: each of 16 forecasters sees a random, importance-weighted sample of the findings and one of four reasoning styles (base rates, decomposition, premortem, …)</li>\n<li>Aggregation per question type: extremized log pooling for binary questions, robust pooling for multiple choice, full distributions for numeric questions</li>\n<li>Quality gate before submission: a forecast is only sent if it makes sense</li>\n<li>Evaluation: local peer scoring, Optuna sweeps of the aggregation with cross-validation, replays logged in MLflow, a dashboard (FastAPI + React) for calibration and per-question review</li>\n<li>Runs unattended on a server with scheduled jobs for forecasting and resolutions</li>\n</ul>\n<h2>Evaluation</h2>\n<ul>\n<li>467 questions forecast, +2,407 cumulative peer score over 310 resolved ones; rank 41 of 1,533 on the leaderboard (December 2026)</li>\n<li>Numeric forecasts well calibrated: 6 of 80 outcomes outside the 90 % range (8 expected)</li>\n</ul>",
+    "drawings": [
+      "drawings/forecasting_bot.svg"
+    ],
+    "tools:LLM": [
+      "Anthropic",
+      "OpenAI",
+      "PydanticAI"
+    ],
+    "tools:Apps": [
+      "Playwright",
+      "FastAPI"
+    ],
+    "tools:Data": [
+      "SQLite"
+    ],
+    "tools:Deployment": [
+      "MLflow"
+    ],
+    "tools:ML": [
+      "Optuna"
+    ]
+  },
+  {
+    "id": "probabilistic-solar-and-wind-forecasting-for-an-energy-market",
+    "title": "Probabilistic solar and wind forecasting for an energy market",
+    "customer": "Side project",
+    "start": "2026-11",
+    "end": "2026-12",
+    "domain": [
+      "Energy"
+    ],
+    "type": [
+      "Forecasting",
+      "MLOps"
+    ],
+    "role": "Sole developer",
+    "tools": [
+      "LightGBM",
+      "XGBoost",
+      "PyTorch",
+      "Optuna",
+      "Dagster",
+      "Pydantic",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "methods": [
+      "Probabilistic Forecasting",
+      "Quantile Regression",
+      "Ensemble Forecasting",
+      "Rolling CV",
+      "Feature Engineering",
+      "MLOps"
+    ],
+    "client": "Side project",
+    "impact": [
+      "RMSE vs. grid operator forecast (Belgian solar): 338 -> 296 MW",
+      "Interval score vs. grid operator forecast (Belgian solar): 980 -> 734 MW"
+    ],
+    "links": [],
+    "status": "",
+    "summary": "Daily 15-minute quantile forecasts of solar and wind power, submitted automatically to the Predico forecasting market and more accurate than the grid operators' own forecasts on a locked 2026 holdout.",
+    "html": "<h2>Problem</h2>\n<p>Predico (INESC TEC) is a forecasting market: grid operators such as Elia and 50Hertz buy 15-minute Q10/Q50/Q90 forecasts of solar and wind power that must arrive before a fixed daily gate closure. Forecasts are scored on the RMSE of the median and on the width and coverage of the 80 % interval, against the grid operator's own forecast as benchmark.</p>\n<h2>What I did</h2>\n<ul>\n<li>Built one shared harness for five challenges (Belgian solar day-ahead, intraday and D+2…D+10, 50Hertz solar and wind): expanding-window rolling CV on 2025 with cached folds, a locked 2026 holdout and an automatic leak check</li>\n<li>Weather data pipelines from several numerical weather models (ECMWF IFS/AIFS and ensemble, ERA5, NOAA GFS, Google WeatherNext) with mirror failover, plus plant capacity data and solar physics features (pvlib)</li>\n<li>Gradient-boosting quantile and distributional models (LightGBM, XGBoost, CatBoost) and neural models (PyTorch: temporal CNN, spatial grid CNN, graph network over provinces), every experiment logged</li>\n<li>Ensemble weights optimized directly on the market's score from rolling-CV predictions, with fallback weight sets for when a weather feed is missing</li>\n<li>Live production with Dagster: daily submissions before each gate closure, weekly retraining, gate-aware retries, weather freshness checks and upgrade of degraded submissions</li>\n<li>pytest suite and GitHub Actions CI (tests, pipeline definitions and ensemble registry checks); reproducible environment with uv</li>\n</ul>\n<h2>Evaluation</h2>\n<ul>\n<li>Locked holdout 2026-01-01 to end of November, never used for model or weight selection</li>\n<li>Ensemble beats the grid operator's forecast on every challenge, e.g. Belgian solar day-ahead RMSE 296 vs 338 MW, 50Hertz wind 659 vs 746 MW</li>\n</ul>",
+    "drawings": [
+      "drawings/energy_market.svg"
+    ],
+    "tools:ML": [
+      "LightGBM",
+      "XGBoost",
+      "PyTorch",
+      "Optuna"
+    ],
+    "tools:Deployment": [
+      "Dagster",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "tools:LLM": [
+      "Pydantic"
     ]
   },
   {
@@ -271,7 +618,10 @@ const PROJECTS = [
     "methods": [
       "Conformal Prediction",
       "Feature Engineering",
-      "Rolling CV"
+      "Rolling CV",
+      "CI/CD",
+      "Automated Testing",
+      "Code Reviews"
     ],
     "client": "ViaEurope",
     "impact": [
@@ -281,7 +631,7 @@ const PROJECTS = [
     "links": [],
     "status": "production",
     "summary": "Probabilistic arrival-time forecasts for air-freight parcels, with per-airline uncertainty, used to plan warehouse shifts.",
-    "html": "<h2>Problem</h2>\n<p>Air-freight parcels reach the hub at uncertain times: arrival depends on the airline, the airport and updates that often come in by phone. Shift planning needs to know not only when parcels will arrive but how sure that estimate is, and some airlines are far less predictable than others.</p>\n<h2>What I did</h2>\n<ul>\n<li>Combined airline data, airport APIs and support updates (received by phone) into one consolidated dataset</li>\n<li>Built time-aware feature engineering and a validation setup without look-ahead</li>\n<li>LightGBM for the point estimate, tuned with Bayesian optimization (Optuna) using rolling CV and a Huber loss</li>\n<li>On a calibration set, modelled the errors per airline as gamma distributions in PyMC (Bayesian conformal prediction), since some airlines were much noisier than others</li>\n<li>Automated scheduled runs, updates, drift detection, retraining and evaluation with alerts</li>\n<li>Forecasts used for shift planning, using dispatch optimization</li>\n</ul>",
+    "html": "<h2>Problem</h2>\n<p>Air-freight parcels reach the hub at uncertain times: arrival depends on the airline, the airport and updates that often come in by phone. Shift planning needs to know not only when parcels will arrive but how sure that estimate is, and some airlines are far less predictable than others.</p>\n<h2>What I did</h2>\n<ul>\n<li>Combined airline data, airport APIs and support updates (received by phone) into one consolidated dataset</li>\n<li>Built time-aware feature engineering and a validation setup without look-ahead</li>\n<li>LightGBM for the point estimate, tuned with Bayesian optimization (Optuna) using rolling CV and a Huber loss</li>\n<li>On a calibration set, modelled the errors per airline as gamma distributions in PyMC (Bayesian conformal prediction), since some airlines were much noisier than others</li>\n<li>Automated scheduled runs, updates, drift detection, retraining and evaluation with alerts</li>\n<li>Git with pull requests and code reviews, CI/CD pipeline and automated tests</li>\n<li>Forecasts used for shift planning, using dispatch optimization</li>\n</ul>",
     "drawings": [
       "drawings/arrival_time.svg"
     ],
@@ -323,7 +673,11 @@ const PROJECTS = [
       "Synthetic Data"
     ],
     "client": "ViaEurope",
-    "impact": [],
+    "impact": [
+      "Accuracy at 2-digit level: 95 %",
+      "Accuracy at 4-digit level: 80 %",
+      "Accuracy at full code level: ~45 %"
+    ],
     "links": [],
     "status": "production",
     "summary": "Hierarchical customs code (HS) classifier built on a frozen BERT transformer with a custom multi-level loss and Amazon product data enrichment.",
